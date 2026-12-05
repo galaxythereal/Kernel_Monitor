@@ -1,6 +1,20 @@
 # **Kernel Monitor Project**
 
+[![CI](https://github.com/galaxythereal/Kernel_Monitor/actions/workflows/ci.yml/badge.svg)](https://github.com/galaxythereal/Kernel_Monitor/actions/workflows/ci.yml)
+
 This project consists of a Linux kernel module and a user-space application to gather and display kernel internals data (e.g., CPU usage, memory statistics, task details). Below are the steps to clone, set up, and run the project.
+
+---
+
+## Quick build on a desktop Linux
+
+```bash
+make                                   # builds kernel_monitor.ko against the running kernel
+make -f Makefile.app CROSS_COMPILE=     # builds monitor_app for the host
+sudo insmod kernel_monitor.ko && ./monitor_app
+```
+
+For the ARM target, pass your kernel tree and toolchain: `make KDIR=/path/to/linux ARCH=arm CROSS_COMPILE=arm-none-linux-gnueabihf-`.
 
 ---
 
@@ -26,8 +40,8 @@ This project consists of a Linux kernel module and a user-space application to g
 Clone the repository to your local machine:
 
 ```bash
-git clone https://github.com/galaxythereal/Linux-Kernel-Monitor.git
-cd Linux-Kernel-Monitor
+git clone https://github.com/galaxythereal/Kernel_Monitor.git
+cd Kernel_Monitor
 ```
 
 ---

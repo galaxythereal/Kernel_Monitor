@@ -30,7 +30,7 @@
 #define PROC_NAME "kernel_monitor"
 
 /** Module version information */
-#define MODULE_VERSION "1.0.0"
+#define KMON_VERSION "1.0.0"
 
 /**
  * proc_show - Callback function to display kernel monitor data
@@ -52,7 +52,7 @@ static int proc_show(struct seq_file *m, void *v)
 
     /* Print header */
     seq_printf(m, "===========================================\n");
-    seq_printf(m, "     Linux Kernel Monitor v%s\n", MODULE_VERSION);
+    seq_printf(m, "     Linux Kernel Monitor v%s\n", KMON_VERSION);
     seq_printf(m, "===========================================\n\n");
 
     /* Collect and display CPU statistics */
@@ -166,4 +166,4 @@ module_exit(kernel_monitor_exit);
 MODULE_LICENSE("GPL");
 MODULE_AUTHOR("Mahmoud Ezzat <your.email@example.com>");
 MODULE_DESCRIPTION("Real-time Linux kernel monitoring module");
-MODULE_VERSION(MODULE_VERSION);
+MODULE_VERSION(KMON_VERSION);
